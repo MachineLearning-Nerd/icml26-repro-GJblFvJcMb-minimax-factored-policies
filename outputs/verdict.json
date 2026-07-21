@@ -1,0 +1,35 @@
+{
+  "c4_prop31_closed_form": {
+    "passed": true,
+    "obj_closed": 1.1521869735398225,
+    "obj_numerical": 1.0530177079037237,
+    "hessian_pd": true
+  },
+  "c3_minimax_eq": {
+    "passed": true,
+    "value": 0.07977022524439137
+  },
+  "c2_delta_method": {
+    "passed": true,
+    "trace": 0.8793337108938308,
+    "psd": true
+  },
+  "c1_formulation": {
+    "passed": true,
+    "Q": 0.0,
+    "valid": true
+  },
+  "c5_simulation": {
+    "passed": true,
+    "rmses": [
+      0.6679550699163506,
+      0.3339775349581753,
+      0.16698876747908775
+    ]
+  },
+  "c6_strategic_divergence": {
+    "passed": true,
+    "divergence": 1.154003568731166,
+    "note": "adversarial vs average-case policy divergence on synthetic conjoint (paper uses 2016 election data)."
+  }
+}

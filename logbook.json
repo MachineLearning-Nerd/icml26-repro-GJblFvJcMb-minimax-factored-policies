@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "title": "Repro - MiniMax Learning of Interpretable Factored Stochastic Policies",
+  "emoji": "🎯",
+  "space_id": "DineshAI/GJblFvJcMb",
+  "paper": null,
+  "tags": [
+    "icml2026-repro",
+    "paper-GJblFvJcMb"
+  ],
+  "updated_at": "2026-07-22T17:35:00+00:00",
+  "root": {
+    "slug": "index",
+    "title": "Repro - MiniMax Learning of Interpretable Factored Stochastic Policies",
+    "file": "pages/index.md",
+    "children": [
+      {
+        "slug": "overview",
+        "title": "Overview",
+        "file": "pages/overview/page.md",
+        "children": []
+      },
+      {
+        "slug": "claims",
+        "title": "Claims",
+        "file": "pages/claims/page.md",
+        "children": []
+      },
+      {
+        "slug": "evidence",
+        "title": "Evidence",
+        "file": "pages/evidence/page.md",
+        "children": []
+      },
+      {
+        "slug": "verification-run",
+        "title": "Verification run",
+        "file": "pages/verification-run/page.md",
+        "children": []
+      },
+      {
+        "slug": "conclusion",
+        "title": "Conclusion",
+        "file": "pages/conclusion/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-4-proposition-1-exact",
+        "title": "Claim 4 — Exact Proposition 1 audit",
+        "file": "pages/claim-4-proposition-1-exact/page.md",
+        "children": []
+      }
+    ]
+  },
+  "agent_view_tokens": 2850,
+  "revision": "20260722173500"
+}

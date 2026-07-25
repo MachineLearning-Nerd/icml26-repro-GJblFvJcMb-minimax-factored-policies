@@ -66,6 +66,11 @@ def _claim5(out_dir: Path) -> dict:
     return C5.main(str(out_dir))
 
 
+def _claim6(out_dir: Path) -> dict:
+    import claim6_election as C6
+    return C6.main(str(out_dir))
+
+
 # Registry: (claim_id, title, verifier_callable, full_credit_when_pass).
 # Children append entries here (committed code change on the child branch).
 CLAIMS = [
@@ -75,6 +80,7 @@ CLAIMS = [
     ("claim3", "Claim 3: zero-sum minimax equilibrium via von Neumann (LP, 5-10 factors)", _claim3, True),
     ("claim2", "Claim 2: Delta method (fitted model) + asymptotic CI coverage", _claim2, True),
     ("claim5", "Claim 5: simulation RMSE convergence + adversarial CI coverage", _claim5, True),
+    ("claim6", "Claim 6: 2016 election application (real Ono & Burden conjoint data)", _claim6, True),
 ]
 
 

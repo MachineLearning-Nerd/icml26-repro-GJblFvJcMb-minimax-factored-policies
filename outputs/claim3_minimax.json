@@ -1,0 +1,162 @@
+{
+  "paper": "GJblFvJcMb",
+  "claim": 3,
+  "arxiv": "2504.19043",
+  "source_scope": "Section 2.3 Equations 3-4; von Neumann minimax theorem",
+  "matching_pennies_sanity": {
+    "value": 0.5,
+    "exploitability": 0.0,
+    "passed": true
+  },
+  "asymmetric_zero_sum_sanity": {
+    "matrix": [
+      [
+        0.0,
+        3.0
+      ],
+      [
+        1.0,
+        2.0
+      ]
+    ],
+    "value": 1.0,
+    "expected_value": 1.0,
+    "passed": true
+  },
+  "games": [
+    {
+      "K": 5,
+      "seed": 1,
+      "n_profiles": 32,
+      "bilinear_ok": true,
+      "q_bilinear": 0.12974884201896877,
+      "q_closed": 0.12974884201896894,
+      "antisymmetric": true,
+      "maximin_value": 0.5000000000000008,
+      "minimax_value": 0.5,
+      "von_neumann_equality": true,
+      "value_is_half": true,
+      "exploitability_at_eq": -1.1102230246251565e-16,
+      "control_exploitabilities": [
+        4.324693568478679,
+        3.2531476300575455,
+        4.307065250359152,
+        5.92678776954318,
+        4.544299118908798
+      ],
+      "control_discriminating": true
+    },
+    {
+      "K": 5,
+      "seed": 2,
+      "n_profiles": 32,
+      "bilinear_ok": true,
+      "q_bilinear": 0.26683131350646344,
+      "q_closed": 0.2668313135064635,
+      "antisymmetric": true,
+      "maximin_value": 0.5,
+      "minimax_value": 0.5000000000000001,
+      "von_neumann_equality": true,
+      "value_is_half": true,
+      "exploitability_at_eq": -1.1102230246251565e-16,
+      "control_exploitabilities": [
+        10.607494089077736,
+        4.696793039006917,
+        9.044690400914796,
+        6.169310477706118,
+        2.110643977268955
+      ],
+      "control_discriminating": true
+    },
+    {
+      "K": 5,
+      "seed": 3,
+      "n_profiles": 32,
+      "bilinear_ok": true,
+      "q_bilinear": 0.29037745455707664,
+      "q_closed": 0.2903774545570767,
+      "antisymmetric": true,
+      "maximin_value": 0.5,
+      "minimax_value": 0.5000000000000006,
+      "von_neumann_equality": true,
+      "value_is_half": true,
+      "exploitability_at_eq": -1.1102230246251565e-16,
+      "control_exploitabilities": [
+        6.054974070454815,
+        5.950825600426699,
+        3.4050312935347082,
+        7.812905077074063,
+        0.8852558302479168
+      ],
+      "control_discriminating": true
+    },
+    {
+      "K": 10,
+      "seed": 1,
+      "n_profiles": 1024,
+      "bilinear_ok": true,
+      "q_bilinear": 1.087388506895566,
+      "q_closed": 1.0873885068955653,
+      "antisymmetric": true,
+      "maximin_value": 0.5000000000000007,
+      "minimax_value": 0.5,
+      "von_neumann_equality": true,
+      "value_is_half": true,
+      "exploitability_at_eq": -1.1102230246251565e-16,
+      "control_exploitabilities": [
+        9.645698573939278,
+        6.442422068155969,
+        9.129956115102997,
+        7.326297998575196,
+        4.771401198363604
+      ],
+      "control_discriminating": true
+    },
+    {
+      "K": 10,
+      "seed": 2,
+      "n_profiles": 1024,
+      "bilinear_ok": true,
+      "q_bilinear": 0.21907076638666256,
+      "q_closed": 0.21907076638666276,
+      "antisymmetric": true,
+      "maximin_value": 0.5,
+      "minimax_value": 0.5,
+      "von_neumann_equality": true,
+      "value_is_half": true,
+      "exploitability_at_eq": -1.1102230246251565e-16,
+      "control_exploitabilities": [
+        12.244291998121126,
+        16.161484891125223,
+        9.13499774425448,
+        12.666666127194748,
+        10.276239679899795
+      ],
+      "control_discriminating": true
+    },
+    {
+      "K": 10,
+      "seed": 3,
+      "n_profiles": 1024,
+      "bilinear_ok": true,
+      "q_bilinear": 1.271453451722179,
+      "q_closed": 1.2714534517221794,
+      "antisymmetric": true,
+      "maximin_value": 0.49999999999999883,
+      "minimax_value": 0.4999999999999979,
+      "von_neumann_equality": true,
+      "value_is_half": true,
+      "exploitability_at_eq": -5.551115123125783e-17,
+      "control_exploitabilities": [
+        18.621934120167957,
+        17.80434442307993,
+        18.12525493110702,
+        14.5807517103034,
+        18.47449027969145
+      ],
+      "control_discriminating": true
+    }
+  ],
+  "theorem_argument": "Q(piA,piB)=sum piA(ta)piB(tb)W[ta,tb] is bilinear in the profile distributions; the profile simplex is compact and convex; von Neumann's minimax theorem therefore guarantees a saddle-point equilibrium exists with maximin=minimax (independently confirmed by two LPs). The hypotheses are scale-independent, so existence extends to K=20 (2^20 profiles) even though the dense LP is not enumerated there.",
+  "claim3_passed": true
+}

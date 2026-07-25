@@ -46,11 +46,23 @@ def _claim4(out_dir: Path) -> dict:
             "factors": data.get("factor_sizes")}
 
 
+def _claim1(out_dir: Path) -> dict:
+    import claim1_formulation as C1
+    return C1.main(str(out_dir))
+
+
+def _claim3(out_dir: Path) -> dict:
+    import claim3_minimax as C3
+    return C3.main(str(out_dir))
+
+
 # Registry: (claim_id, title, verifier_callable, full_credit_when_pass).
 # Children append entries here (committed code change on the child branch).
 CLAIMS = [
     ("core", "Core model fidelity (Q==MC, closed-form optimum, zero-sum game)", _core_smoke, False),
     ("claim4", "Claim 4: Proposition 1 closed-form pi*=C^-1B (exact arithmetic)", _claim4, True),
+    ("claim1", "Claim 1: stochastic-policy formulation Q(pi) (Eq 1-2), 5-20 factors", _claim1, True),
+    ("claim3", "Claim 3: zero-sum minimax equilibrium via von Neumann (LP, 5-10 factors)", _claim3, True),
 ]
 
 

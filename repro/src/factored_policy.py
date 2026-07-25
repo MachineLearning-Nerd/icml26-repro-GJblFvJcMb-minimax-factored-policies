@@ -186,7 +186,9 @@ def payoff_matrix_full(model_beta, model_gamma, levels, mu=0.5):
                 quad[m] += G[i, j]
     g = main + quad
     W = mu + g[:, None] - g[None, :]
-    W = np.clip(W, 0.0, 1.0)
+    # NOTE: deliberately NOT clipped. The paper's Eq 3 is a linear-probability
+    # model, so the expected outcome Q may lie outside [0,1]; the zero-sum
+    # (antisymmetric) structure W+W^T=2*mu is what the minimax theorem needs.
     return profiles, W
 
 

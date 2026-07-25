@@ -27,12 +27,27 @@
       ],
       "title": "Claim 4: Proposition 1 closed-form pi*=C^-1B (exact arithmetic)",
       "full_credit": true
+    },
+    "claim1": {
+      "passed": true,
+      "cases": 6,
+      "title": "Claim 1: stochastic-policy formulation Q(pi) (Eq 1-2), 5-20 factors",
+      "full_credit": true
+    },
+    "claim3": {
+      "passed": true,
+      "games": 6,
+      "matching_pennies": true,
+      "title": "Claim 3: zero-sum minimax equilibrium via von Neumann (LP, 5-10 factors)",
+      "full_credit": true
     }
   },
   "full_credit_claims": [
-    "claim4"
+    "claim4",
+    "claim1",
+    "claim3"
   ],
-  "n_full_credit": 1,
+  "n_full_credit": 3,
   "all_pass": true,
-  "elapsed_s": 15.91
+  "elapsed_s": 63.48
 }

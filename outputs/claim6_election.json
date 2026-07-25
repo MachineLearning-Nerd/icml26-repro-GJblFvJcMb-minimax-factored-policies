@@ -1,0 +1,149 @@
+{
+  "paper": "GJblFvJcMb",
+  "claim": 6,
+  "arxiv": "2504.19043",
+  "source_scope": "Section 4 (application to 2016 US presidential election)",
+  "data": {
+    "source": "Ono & Burden (2019), Political Behavior 41:583-607",
+    "dataverse": "doi:10.7910/DVN/IZKZET (CC0 1.0)",
+    "file": "POBE_R_data.tab",
+    "n_respondents": 1583,
+    "n_tasks": 15830,
+    "url": "https://dataverse.harvard.edu/api/access/datafile/:persistentId?persistentId=doi:10.7910/DVN/IZKZET/E2YGHB",
+    "factors": 13,
+    "factor_levels": {
+      "Sex": [
+        "Female",
+        "Male"
+      ],
+      "Age": [
+        "36 years old",
+        "44 years old",
+        "52 years old",
+        "60 years old",
+        "68 years old",
+        "76 years old"
+      ],
+      "Family": [
+        "Married (no child)",
+        "Married (two children)",
+        "Single (divorced)",
+        "Single (never married)"
+      ],
+      "Race": [
+        "Asian American",
+        "Black",
+        "Hispanic",
+        "White"
+      ],
+      "Experience in public office": [
+        "12 years",
+        "4 years",
+        "8 years",
+        "No experience"
+      ],
+      "Salient personal characteristics": [
+        "Compassionate",
+        "Honest",
+        "Intelligent",
+        "Knowledgeable",
+        "Provides strong leadership",
+        "Really cares about people like you"
+      ],
+      "Party affiliation": [
+        "Democratic Party",
+        "Republican Party"
+      ],
+      "Policy area of expertise": [
+        "Economic policy",
+        "Education",
+        "Environmental issues",
+        "Foreign policy",
+        "Health care",
+        "Public safety (crime)"
+      ],
+      "Position on national security": [
+        "Cut military budget",
+        "Maintain strong defense"
+      ],
+      "Position on immigrants": [
+        "Favors giving guest worker status",
+        "Opposes giving guest worker status"
+      ],
+      "Position on abortion": [
+        "No opinion (neutral)",
+        "Pro-choice",
+        "Pro-life"
+      ],
+      "Position on government deficit": [
+        "Don't reduce deficit now",
+        "Reduce deficit through spending cuts",
+        "Reduce deficit through tax increase"
+      ],
+      "Favorability rating among the public": [
+        "34%",
+        "43%",
+        "52%",
+        "61%",
+        "70%"
+      ]
+    }
+  },
+  "historical_reference": {
+    "two_party_vote_share_center": 0.5,
+    "range_1976_2016": [
+      0.48,
+      0.53
+    ]
+  },
+  "subgroups": [
+    {
+      "subgroup": "all",
+      "n_pairs": 15830,
+      "mu": 0.5010635651487841,
+      "lam": 0.1903530334366109,
+      "Q_avg": 0.5949489134905109,
+      "Q_adv": 0.5010635651487841,
+      "max_pi": 0.5999999999999998,
+      "antisymmetry_confirms_value_mu": true,
+      "antisymmetry_worst": 1.1102230246251565e-15,
+      "dist_adv_to_real": 0.0010635651487841402,
+      "dist_avg_to_real": 0.09494891349051093,
+      "adversarial_closer": true,
+      "Q_adv_in_historical_range": true
+    },
+    {
+      "subgroup": "Democrat",
+      "n_pairs": 6140,
+      "mu": 0.5067618347095145,
+      "lam": 0.19677880626813643,
+      "Q_avg": 0.8757799042502226,
+      "Q_adv": 0.5067618347095145,
+      "max_pi": 0.6000000000000003,
+      "antisymmetry_confirms_value_mu": true,
+      "antisymmetry_worst": 6.661338147750939e-16,
+      "dist_adv_to_real": 0.006761834709514525,
+      "dist_avg_to_real": 0.37577990425022256,
+      "adversarial_closer": true,
+      "Q_adv_in_historical_range": true
+    },
+    {
+      "subgroup": "Republican",
+      "n_pairs": 4670,
+      "mu": 0.49681258537048645,
+      "lam": 0.2564944984488605,
+      "Q_avg": 0.9664408945234171,
+      "Q_adv": 0.49681258537048645,
+      "max_pi": 0.5999999999999994,
+      "antisymmetry_confirms_value_mu": true,
+      "antisymmetry_worst": 5.551115123125783e-16,
+      "dist_adv_to_real": 0.003187414629513552,
+      "dist_avg_to_real": 0.4664408945234171,
+      "adversarial_closer": true,
+      "Q_adv_in_historical_range": true
+    }
+  ],
+  "strategic_divergence_dem_vs_rep": 1.5382390381141409,
+  "symmetric_minimax_value_equals_mu_confirmed": true,
+  "claim6_passed": true
+}

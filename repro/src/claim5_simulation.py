@@ -185,30 +185,29 @@ def adversarial_cell(n, n_rep, seed, p_R=0.5):
                 cov_p[k, k] = phat[k] * (1 - phat[k]) / nk
         vhat, piA_hat = _eq_from_W(What)
         vals.append(vhat)
-        # Delta SE of v wrt the free proportions (finite diff through LP value)
+        # SINGLE finite-diff pass: perturb each free param once (+/-), extract BOTH
+        # the value gradient g_v and the strategy gradient matrix G_pi (P x m).
+        # This is 2 LP solves per param (2m total) instead of 2m*(1+P).
         eps = 1e-5
-        g = np.zeros(m)
+        g_v = np.zeros(m)
+        G_pi = np.zeros((P, m))
         for k in range(m):
             i, j = free_idx[k]
             Wp = What.copy(); Wp[i, j] += eps; Wp[j, i] -= eps
             Wm = What.copy(); Wm[i, j] -= eps; Wm[j, i] += eps
-            g[k] = (_eq_from_W(Wp)[0] - _eq_from_W(Wm)[0]) / (2 * eps)
-        se_v = float(np.sqrt(max(g @ cov_p @ g, 1e-30)))
+            vp, xpp = _eq_from_W(Wp)
+            vm, xmm = _eq_from_W(Wm)
+            g_v[k] = (vp - vm) / (2 * eps)
+            G_pi[:, k] = (xpp - xmm) / (2 * eps)
+        se_v = float(np.sqrt(max(g_v @ cov_p @ g_v, 1e-30)))
         if abs(vhat - v_true) <= 1.96 * se_v:
             cover_v += 1
         # strategy coverage: average over interior (nonzero) components of piA_true
         interior = np.where(piA_true > 1e-6)[0]
         if len(interior) > 0:
-            se_pi = np.zeros(P)
-            for comp in interior:
-                gc = np.zeros(m)
-                for k in range(m):
-                    i, j = free_idx[k]
-                    Wp = What.copy(); Wp[i, j] += eps; Wp[j, i] -= eps
-                    Wm = What.copy(); Wm[i, j] -= eps; Wm[j, i] += eps
-                    gc[k] = (_eq_from_W(Wp)[1][comp] - _eq_from_W(Wm)[1][comp]) / (2 * eps)
-                se_pi[comp] = np.sqrt(max(gc @ cov_p @ gc, 1e-30))
-            hits = [abs(piA_hat[c] - piA_true[c]) <= 1.96 * se_pi[c] for c in interior]
+            cov_pi_comp = G_pi @ cov_p @ G_pi.T   # P x P Delta covariance of the strategy
+            hits = [abs(piA_hat[c] - piA_true[c]) <= 1.96 * np.sqrt(max(cov_pi_comp[c, c], 1e-30))
+                    for c in interior]
             if np.mean(hits) >= 0.5:
                 cover_pi += 1
         counted += 1
@@ -218,7 +217,7 @@ def adversarial_cell(n, n_rep, seed, p_R=0.5):
                 piA_true_support=int((piA_true > 1e-6).sum()))
 
 
-def main(out_dir, K_LIST=(5, 10, 20), N_LIST=(500, 1500, 3500, 10000), N_REPS=80, seed=20260725):
+def main(out_dir, K_LIST=(5, 10, 20), N_LIST=(500, 1500, 3500, 10000), N_REPS=60, seed=20260725):
     avg = []
     for K in K_LIST:
         row = []

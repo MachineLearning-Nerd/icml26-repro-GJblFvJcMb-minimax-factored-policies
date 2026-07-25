@@ -76,26 +76,89 @@ def pick_lambda(beta, gamma, levels, cap=0.9):
     return np.sqrt(lo * hi)
 
 
+def _pair_list(K):
+    return [(d1, d2) for d1 in range(K) for d2 in range(d1 + 1, K)]
+
+
+def _pairwise(M, K):
+    """All pairwise column products M[:,d1]*M[:,d2] for d1<d2 -> (n, K*(K-1)/2)."""
+    cols = []
+    for d1 in range(K):
+        cols.append(M[:, d1:d1 + 1] * M[:, d1 + 1:])  # (n, K-d1-1)
+    return np.concatenate(cols, axis=1)
+
+
+def _binary_model(K, seed, beta_scale=1.0, gamma_scale=1.0):
+    rng = np.random.default_rng(seed)
+    beta_vec = rng.normal(0, beta_scale, K)
+    gamma_vec = rng.normal(0, gamma_scale, K * (K - 1) // 2)
+    return beta_vec, gamma_vec
+
+
+def _binary_scale_r2(beta_vec, gamma_vec, K, target_r2=0.70, sigma2=0.1):
+    var_m = float(np.sum(beta_vec ** 2)) * 0.25
+    var_i = float(np.sum(gamma_vec ** 2)) * 0.25 * 0.25
+    if var_i <= 1e-12:
+        return gamma_vec
+    target = max(var_m * (1.0 / target_r2 - 1.0) - sigma2, var_i * 0.05)
+    return gamma_vec * np.sqrt(target / var_i)
+
+
+def _binary_gen(beta_vec, gamma_vec, K, n, seed, sigma=np.sqrt(0.1)):
+    rng = np.random.default_rng(seed)
+    T = (rng.random((n, K)) < 0.5).astype(float)
+    g = T @ beta_vec
+    if K > 1:
+        g = g + _pairwise(T, K) @ gamma_vec
+    return T, g + rng.normal(0, sigma, n)
+
+
+def _binary_fit_single(T, Y, K):
+    """OLS of Y on [1, T-main, pairwise(T)] -- single-profile linear outcome (paper Sec 3.1)."""
+    n = len(Y)
+    cols = [np.ones((n, 1)), T]
+    if K > 1:
+        cols.append(_pairwise(T, K))
+    X = np.concatenate(cols, axis=1)
+    XtX = X.T @ X
+    theta = np.linalg.solve(XtX, X.T @ Y)
+    resid = Y - X @ theta
+    sigma2 = resid @ resid / (n - X.shape[1])
+    Sigma = sigma2 * np.linalg.inv(XtX)
+    return theta[1:], Sigma[1:, 1:]  # drop intercept
+
+
+def _theta_to_bg(theta, K):
+    beta = [np.array([theta[d]]) for d in range(K)]
+    gamma = {}
+    for idx, (d1, d2) in enumerate(_pair_list(K)):
+        gamma[(d1, d2)] = np.array([[theta[K + idx]]])
+    return beta, gamma
+
+
 def average_case_cell(K, n, n_rep, seed, target_r2=0.70):
     levels = [2] * K
-    beta_t, gamma_t = true_model(levels, seed, target_r2)
+    beta_vec, gamma_vec = _binary_model(K, seed, 1.0, 1.0)
+    gamma_vec = _binary_scale_r2(beta_vec, gamma_vec, K, target_r2)
+    beta_t = [np.array([beta_vec[d]]) for d in range(K)]
+    gamma_t = {}
+    for idx, (d1, d2) in enumerate(_pair_list(K)):
+        gamma_t[(d1, d2)] = np.array([[gamma_vec[idx]]])
     lam = pick_lambda(beta_t, gamma_t, levels)
-    p_free = np.concatenate([np.full(L - 1, 1.0 / L) for L in levels])
+    p_free = np.full(K, 0.5)
     x_true = F.closed_form_policy(beta_t, gamma_t, levels, lam, p_free)
     Q_true = F.Q_value(beta_t, gamma_t, levels, F.free_to_policy(x_true, levels), F.uniform_policy(levels))
-    ncomp = len(x_true)
-    est = np.zeros((n_rep, ncomp)); qest = np.zeros(n_rep)
-    var_acc = np.zeros(ncomp); cov = np.zeros(ncomp)
+    est = np.zeros((n_rep, K)); qest = np.zeros(n_rep)
+    cov = np.zeros(K)
     for r in range(n_rep):
-        T, Y = C2.generate_data(beta_t, gamma_t, levels, n, seed + 17 * K + r)
-        theta, Sigma, _ = C2.fit_ols(T, Y, levels)
-        bh, gh = C2.theta_to_model(theta, levels)
+        T, Y = _binary_gen(beta_vec, gamma_vec, K, n, seed + 17 * K + r)
+        th, Sig = _binary_fit_single(T, Y, K)
+        bh, gh = _theta_to_bg(th, K)
         xh = F.closed_form_policy(bh, gh, levels, lam, p_free)
         est[r] = xh
         qest[r] = F.Q_value(bh, gh, levels, F.free_to_policy(xh, levels), F.uniform_policy(levels))
         _, _, J = F.jacobian_pi_star(bh, gh, levels, lam, p_free)
-        v = (J @ Sigma @ J.T).diagonal()
-        var_acc += v
+        v = (J @ Sig @ J.T).diagonal()
         cov += np.abs(xh - x_true) <= 1.96 * np.sqrt(np.maximum(v, 1e-30))
     bias2 = (est.mean(axis=0) - x_true) ** 2
     var = est.var(axis=0)
@@ -105,7 +168,6 @@ def average_case_cell(K, n, n_rep, seed, target_r2=0.70):
                 variance_dominates=bool(np.median(var) > np.median(bias2)),
                 coverage_pi=float(np.mean(cov / n_rep)),
                 rmse_Q=float(np.sqrt(np.mean((qest - Q_true) ** 2))),
-                coverage_Q=float(np.mean(np.abs(qest - Q_true) <= 1.96 * np.std(qest))),  # MC se proxy
                 lam=float(lam))
 
 

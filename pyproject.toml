@@ -1,0 +1,13 @@
+[project]
+name = "icml26-repro-gjblfvjcmb"
+version = "0.1.0"
+description = "Reproduction of Jerzak, Chandra, Hazra (ICML 2026), MiniMax Factored Stochastic Policies (arXiv:2504.19043)."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=2.0,<3.0",
+    "scipy>=1.13,<2.0",
+    "pandas>=2.2,<3.0",
+]
+
+[tool.uv]
+package = false

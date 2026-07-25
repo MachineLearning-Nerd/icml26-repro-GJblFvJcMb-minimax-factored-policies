@@ -16,23 +16,53 @@
       "K": 5,
       "sweep": [
         {
-          "n": 2000,
-          "mean_coverage": 0.9399999999999998,
-          "min_coverage": 0.9
+          "n": 1000,
+          "mean_coverage": 0.9516666666666668,
+          "min_coverage": 0.9333333333333333
         },
         {
-          "n": 8000,
-          "mean_coverage": 0.9649999999999999,
-          "min_coverage": 0.95
+          "n": 4000,
+          "mean_coverage": 0.9583333333333334,
+          "min_coverage": 0.9416666666666667
+        },
+        {
+          "n": 16000,
+          "mean_coverage": 0.9533333333333334,
+          "min_coverage": 0.925
         }
       ],
       "coverage_increasing": true,
       "coverage_near_nominal": true,
-      "final_coverage": 0.9649999999999999,
-      "control_coverage_narrow": 0.425,
+      "final_coverage": 0.9533333333333334,
+      "control_coverage_narrow": 0.3866666666666667,
+      "control_discriminating": true
+    },
+    {
+      "K": 8,
+      "sweep": [
+        {
+          "n": 1000,
+          "mean_coverage": 0.94375,
+          "min_coverage": 0.8916666666666667
+        },
+        {
+          "n": 4000,
+          "mean_coverage": 0.9520833333333334,
+          "min_coverage": 0.8916666666666667
+        },
+        {
+          "n": 16000,
+          "mean_coverage": 0.9583333333333333,
+          "min_coverage": 0.9416666666666667
+        }
+      ],
+      "coverage_increasing": true,
+      "coverage_near_nominal": true,
+      "final_coverage": 0.9583333333333333,
+      "control_coverage_narrow": 0.38749999999999996,
       "control_discriminating": true
     }
   ],
-  "n_reps": 40,
+  "n_reps": 120,
   "claim2_passed": true
 }

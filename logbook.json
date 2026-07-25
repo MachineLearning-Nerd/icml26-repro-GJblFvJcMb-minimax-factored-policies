@@ -1,17 +1,20 @@
 {
   "schema_version": 1,
   "title": "Repro - MiniMax Learning of Interpretable Factored Stochastic Policies",
-  "emoji": "🎯",
+  "emoji": "\ud83c\udfaf",
   "space_id": "DineshAI/GJblFvJcMb",
-  "paper": null,
+  "paper": {
+    "arxiv": "2504.19043",
+    "url": "https://ar5iv.labs.arxiv.org/html/2504.19043"
+  },
   "tags": [
     "icml2026-repro",
     "paper-GJblFvJcMb"
   ],
-  "updated_at": "2026-07-22T17:35:00+00:00",
+  "updated_at": "2026-07-25T19:00:00+00:00",
   "root": {
     "slug": "index",
-    "title": "Repro - MiniMax Learning of Interpretable Factored Stochastic Policies",
+    "title": "Repro - MiniMax Factored Policies",
     "file": "pages/index.md",
     "children": [
       {
@@ -27,15 +30,15 @@
         "children": []
       },
       {
-        "slug": "evidence",
-        "title": "Evidence",
-        "file": "pages/evidence/page.md",
-        "children": []
-      },
-      {
         "slug": "verification-run",
         "title": "Verification run",
         "file": "pages/verification-run/page.md",
+        "children": []
+      },
+      {
+        "slug": "evidence",
+        "title": "Evidence",
+        "file": "pages/evidence/page.md",
         "children": []
       },
       {
@@ -45,13 +48,48 @@
         "children": []
       },
       {
+        "slug": "claim-1-formulation",
+        "title": "Claim 1 \u2014 formulation",
+        "file": "pages/claim-1-formulation/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-2-delta-method",
+        "title": "Claim 2 \u2014 Delta method",
+        "file": "pages/claim-2-delta-method/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-3-minimax",
+        "title": "Claim 3 \u2014 minimax",
+        "file": "pages/claim-3-minimax/page.md",
+        "children": []
+      },
+      {
         "slug": "claim-4-proposition-1-exact",
-        "title": "Claim 4 — Exact Proposition 1 audit",
+        "title": "Claim 4 \u2014 exact Proposition 1 audit",
         "file": "pages/claim-4-proposition-1-exact/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-5-simulation",
+        "title": "Claim 5 \u2014 simulation",
+        "file": "pages/claim-5-simulation/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-6-election",
+        "title": "Claim 6 \u2014 2016 election",
+        "file": "pages/claim-6-election/page.md",
+        "children": []
+      },
+      {
+        "slug": "historical-toy-baseline",
+        "title": "Historical rejected baseline",
+        "file": "pages/historical-toy-baseline/page.md",
         "children": []
       }
     ]
   },
-  "agent_view_tokens": 2850,
-  "revision": "20260722173500"
+  "revision": "20260725190000"
 }

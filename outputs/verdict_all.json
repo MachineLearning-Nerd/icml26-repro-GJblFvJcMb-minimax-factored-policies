@@ -40,14 +40,41 @@
       "matching_pennies": true,
       "title": "Claim 3: zero-sum minimax equilibrium via von Neumann (LP, 5-10 factors)",
       "full_credit": true
+    },
+    "claim2": {
+      "passed": true,
+      "jacobian_ok": true,
+      "psd": true,
+      "rows": 2,
+      "title": "Claim 2: Delta method (fitted model) + asymptotic CI coverage",
+      "full_credit": true
+    },
+    "claim5": {
+      "passed": true,
+      "avg_rows": 3,
+      "adv_pattern": true,
+      "title": "Claim 5: simulation RMSE convergence + adversarial CI coverage",
+      "full_credit": true
+    },
+    "claim6": {
+      "passed": true,
+      "subgroups": 3,
+      "alignment_holds": true,
+      "divergence": 1.5382390381141409,
+      "value_confirmed": true,
+      "title": "Claim 6: 2016 election application (real Ono & Burden conjoint data)",
+      "full_credit": true
     }
   },
   "full_credit_claims": [
     "claim4",
     "claim1",
-    "claim3"
+    "claim3",
+    "claim2",
+    "claim5",
+    "claim6"
   ],
-  "n_full_credit": 3,
+  "n_full_credit": 6,
   "all_pass": true,
-  "elapsed_s": 63.48
+  "elapsed_s": 42.72
 }

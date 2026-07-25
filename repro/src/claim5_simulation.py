@@ -248,7 +248,7 @@ def adversarial_cell(n, n_rep, seed, p_R=0.5):
                 piA_true_support=int((piA_true > 1e-6).sum()))
 
 
-def main(out_dir, K_LIST=(5, 10, 20), N_LIST=(500, 1500, 3500, 10000), N_REPS=80, seed=20260725):
+def main(out_dir, K_LIST=(5, 10, 20), N_LIST=(500, 1500, 3500, 10000), N_REPS=50, seed=20260725):
     avg = []
     for K in K_LIST:
         row = []

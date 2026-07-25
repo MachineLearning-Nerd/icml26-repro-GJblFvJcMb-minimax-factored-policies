@@ -1,0 +1,91 @@
+{
+  "paper": "GJblFvJcMb",
+  "claim": 5,
+  "arxiv": "2504.19043",
+  "source_scope": "Section 3.2 (average case) and Section 3.4 (adversarial case)",
+  "design": {
+    "K": [
+      5
+    ],
+    "n": [
+      1000,
+      4000
+    ],
+    "n_reps": 25,
+    "coef": "N(0,1)",
+    "interactions_scaled_to_main_R2": 0.7,
+    "noise_var": 0.1,
+    "binary_factors": true,
+    "true_pi": "Proposition 1 closed-form"
+  },
+  "average_case": [
+    {
+      "K": 5,
+      "sweep": [
+        {
+          "K": 5,
+          "n": 1000,
+          "rmse_mean": 0.0042051953542759785,
+          "rmse_median": 0.004307189148496687,
+          "bias2_median": 7.109231992973667e-07,
+          "var_median": 1.6730926223301128e-05,
+          "variance_dominates": true,
+          "coverage_pi": 0.976,
+          "rmse_Q": 0.02940068553379554,
+          "coverage_Q": 1.0,
+          "lam": 1.6711055759427953
+        },
+        {
+          "K": 5,
+          "n": 4000,
+          "rmse_mean": 0.0023160800734985994,
+          "rmse_median": 0.0024774116905364077,
+          "bias2_median": 1.402378327405939e-08,
+          "var_median": 6.093523824955179e-06,
+          "variance_dominates": true,
+          "coverage_pi": 0.944,
+          "rmse_Q": 0.018388739838203983,
+          "coverage_Q": 0.96,
+          "lam": 1.6711055759427953
+        }
+      ],
+      "rmse_decreases": true,
+      "variance_dominates_at_maxn": true,
+      "coverage_pi_at_maxn": 0.944
+    }
+  ],
+  "adversarial": {
+    "sweep": [
+      {
+        "n": 1000,
+        "p_R": 0.5,
+        "value_true": 0.5,
+        "value_hat_mean": 0.5,
+        "coverage_value": 1.0,
+        "coverage_strategy": 0.8,
+        "piA_true_support": 3
+      },
+      {
+        "n": 5000,
+        "p_R": 0.5,
+        "value_true": 0.5,
+        "value_hat_mean": 0.5,
+        "coverage_value": 1.0,
+        "coverage_strategy": 0.8,
+        "piA_true_support": 1
+      },
+      {
+        "n": 10000,
+        "p_R": 0.5,
+        "value_true": 0.5,
+        "value_hat_mean": 0.5,
+        "coverage_value": 1.0,
+        "coverage_strategy": 0.96,
+        "piA_true_support": 3
+      }
+    ],
+    "coverage_pattern_n5000_approaches_nominal": true,
+    "note": "single gender factor, two-party zero-sum game (paper's tractability choice)"
+  },
+  "claim5_passed": true
+}

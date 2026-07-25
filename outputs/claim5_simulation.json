@@ -60,7 +60,7 @@
         "value_true": 0.5,
         "value_hat_mean": 0.5,
         "coverage_value": 1.0,
-        "coverage_strategy": 0.8,
+        "coverage_strategy": 0.7666666666666667,
         "piA_true_support": 3
       },
       {
@@ -69,7 +69,7 @@
         "value_true": 0.5,
         "value_hat_mean": 0.5,
         "coverage_value": 1.0,
-        "coverage_strategy": 0.8,
+        "coverage_strategy": 0.8333333333333334,
         "piA_true_support": 1
       },
       {
@@ -78,7 +78,7 @@
         "value_true": 0.5,
         "value_hat_mean": 0.5,
         "coverage_value": 1.0,
-        "coverage_strategy": 0.96,
+        "coverage_strategy": 0.9666666666666667,
         "piA_true_support": 3
       }
     ],

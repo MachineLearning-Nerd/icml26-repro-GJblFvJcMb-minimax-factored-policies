@@ -1,0 +1,38 @@
+{
+  "paper": "GJblFvJcMb",
+  "claim": 2,
+  "arxiv": "2504.19043",
+  "source_scope": "Section 2.2 (Delta method Var-Cov = J Sigma J')",
+  "contract": {
+    "C2a_fitted_jacobian": "OLS fit + analytic Jacobian matches finite-difference",
+    "C2b_delta_variance": "Var(pi*)=J Sigma J^T symmetric PSD",
+    "C2c_coverage": "95% Delta-method CI coverage -> nominal as n grows",
+    "C2d_control": "4x-too-narrow CIs give coverage far below nominal"
+  },
+  "jacobian_matches_finite_diff": true,
+  "delta_variance_psd": true,
+  "coverage_rows": [
+    {
+      "K": 5,
+      "sweep": [
+        {
+          "n": 2000,
+          "mean_coverage": 0.9399999999999998,
+          "min_coverage": 0.9
+        },
+        {
+          "n": 8000,
+          "mean_coverage": 0.9649999999999999,
+          "min_coverage": 0.95
+        }
+      ],
+      "coverage_increasing": true,
+      "coverage_near_nominal": true,
+      "final_coverage": 0.9649999999999999,
+      "control_coverage_narrow": 0.425,
+      "control_discriminating": true
+    }
+  ],
+  "n_reps": 40,
+  "claim2_passed": true
+}

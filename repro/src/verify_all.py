@@ -56,6 +56,11 @@ def _claim3(out_dir: Path) -> dict:
     return C3.main(str(out_dir))
 
 
+def _claim2(out_dir: Path) -> dict:
+    import claim2_delta_method as C2
+    return C2.main(str(out_dir))
+
+
 # Registry: (claim_id, title, verifier_callable, full_credit_when_pass).
 # Children append entries here (committed code change on the child branch).
 CLAIMS = [
@@ -63,6 +68,7 @@ CLAIMS = [
     ("claim4", "Claim 4: Proposition 1 closed-form pi*=C^-1B (exact arithmetic)", _claim4, True),
     ("claim1", "Claim 1: stochastic-policy formulation Q(pi) (Eq 1-2), 5-20 factors", _claim1, True),
     ("claim3", "Claim 3: zero-sum minimax equilibrium via von Neumann (LP, 5-10 factors)", _claim3, True),
+    ("claim2", "Claim 2: Delta method (fitted model) + asymptotic CI coverage", _claim2, True),
 ]
 
 

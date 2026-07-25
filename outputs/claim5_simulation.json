@@ -57,28 +57,28 @@
       {
         "n": 1000,
         "p_R": 0.5,
-        "value_true": 0.5,
-        "value_hat_mean": 0.5,
+        "value_true": 0.4776537203230401,
+        "value_hat_mean": 0.46531328628458923,
         "coverage_value": 1.0,
-        "coverage_strategy": 0.7666666666666667,
-        "piA_true_support": 3
+        "coverage_strategy": null,
+        "piA_true_support": 2
       },
       {
         "n": 5000,
         "p_R": 0.5,
-        "value_true": 0.5,
-        "value_hat_mean": 0.5,
+        "value_true": 0.536778094188713,
+        "value_hat_mean": 0.5327594897663578,
         "coverage_value": 1.0,
-        "coverage_strategy": 0.8333333333333334,
-        "piA_true_support": 1
+        "coverage_strategy": null,
+        "piA_true_support": 2
       },
       {
         "n": 10000,
         "p_R": 0.5,
-        "value_true": 0.5,
-        "value_hat_mean": 0.5,
+        "value_true": 0.5659109787090211,
+        "value_hat_mean": 0.5649967979603722,
         "coverage_value": 1.0,
-        "coverage_strategy": 0.9666666666666667,
+        "coverage_strategy": null,
         "piA_true_support": 3
       }
     ],

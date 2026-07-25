@@ -2,7 +2,7 @@
 
 ---
 <!-- trackio-cell
-{"type":"markdown","id":"cell_9878252837","created_at":"2026-07-25T19:00:00+00:00"}
+{"type":"markdown","id":"cell_8116221616","created_at":"2026-07-25T19:00:00+00:00"}
 -->
 ## Result: VERIFIED (2/2)
 **Exact claim (Section 2.2):** the Delta method propagates uncertainty from the *fitted* outcome model into asymptotically valid Var-Cov for the optimal policy and its value: Var(Q̂, π̂*) = J Σ J′.
@@ -18,5 +18,5 @@ This directly answers the prior toy verdict (no model was fitted; asymptotic val
 | 5 | n=1000 cov=0.952 · n=4000 cov=0.958 · n=16000 cov=0.953 | 0.387 |
 | 8 | n=1000 cov=0.944 · n=4000 cov=0.952 · n=16000 cov=0.958 | 0.387 |
 
-Code: `repro/src/claim2_delta_method.py`. Limitations: average-case (non-adversarial) π*; coverage demonstrated at K∈{5,8} (Claim 5 extends to 5–20).
+**Raw evidence:** `outputs/claim2_delta_method.json`. Code: `repro/src/claim2_delta_method.py`. **Negative control:** 4x-too-narrow CIs -> coverage 0.39. Limitations: average-case (non-adversarial) π*; coverage demonstrated at K∈{5,8} (Claim 5 extends to 5–20).
 

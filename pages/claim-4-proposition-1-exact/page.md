@@ -87,3 +87,12 @@ RESULTS_SHA256=f68ff79ccf56e0960d8e9f74731bbb8129ef8045ef6559f49ef79cdd75f3e736
 
 The judged score remains 6/12 until this revision is evaluated. No other claim
 or prior evidence is weakened by this additive page.
+
+**Raw evidence:** `outputs/claim4_closed_form_summary.json` (RESULTS_SHA256
+`f68ff79c…`, unchanged across every cumulative run — regression-preserved).
+Independent re-auditor: `evidence/verify_claim4_evidence.py` (re-run on every
+node). **Negative control:** small-λ regularizations are explicitly excluded
+(every audited case enforces the proposition's "large enough λ" gate and a full
+simplex-interior check). Limitations: exact-rational certificate over the paper's
+two-way-interaction model (Proposition 1 scope); closed form does not hold for
+>2-way interactions (the paper notes this).

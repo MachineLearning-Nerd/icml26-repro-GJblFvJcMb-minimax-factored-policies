@@ -2,7 +2,7 @@
 
 ---
 <!-- trackio-cell
-{"type":"markdown","id":"cell_7743454866","created_at":"2026-07-25T19:00:00+00:00"}
+{"type":"markdown","id":"cell_9187369270","created_at":"2026-07-25T19:00:00+00:00"}
 -->
 ## Claims — current verdicts (revision supersedes the 7/12 toy baseline)
 

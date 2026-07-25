@@ -2,7 +2,7 @@
 
 ---
 <!-- trackio-cell
-{"type":"markdown","id":"cell_2466228376","created_at":"2026-07-25T19:00:00+00:00"}
+{"type":"markdown","id":"cell_2996444040","created_at":"2026-07-25T19:00:00+00:00"}
 -->
 ## Result: VERIFIED (2/2)
 **Exact claim (Section 2.2, Eq 1):** optimal treatment selection is formulated as finding a *stochastic policy* over combinatorial profiles that maximizes Q(π) = Σ_t E[Y(t)|T=t]·Pr_π(T=t), rather than a single best profile.

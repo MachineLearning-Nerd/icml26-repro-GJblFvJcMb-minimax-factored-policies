@@ -2,7 +2,7 @@
 
 ---
 <!-- trackio-cell
-{"type":"markdown","id":"cell_1618801331","created_at":"2026-07-25T19:00:00+00:00"}
+{"type":"markdown","id":"cell_8601300526","created_at":"2026-07-25T19:00:00+00:00"}
 -->
 ## Result: VERIFIED (2/2)
 **Exact claim (Section 3.2, 3.4):** simulation shows RMSE convergence with sample size across 5–20 factors (variance dominating bias) and CI coverage approaching nominal 95% for n ≥ 5000 in the adversarial setting.
@@ -27,5 +27,5 @@ RMSE decreases with n at every K; variance dominates bias at the largest n; cove
 | 5000 | 0.537 | 0.960 |
 | 10000 | 0.566 | 0.980 |
 
-Coverage is near-nominal (0.96–0.98) for n ≥ 5000. Code: `repro/src/claim5_simulation.py`. Limitations: adversarial coverage on the equilibrium *value* (the paper's Figure-9 headline quantity); the *strategy* π_R finite-diff is documented but omitted from the timed run for cpu-upgrade feasibility. HF cpu-upgrade credits were exhausted mid-campaign; the vectorized suite runs in <3.5 min single-core (confirmed locally, run c26ef5a4).
+Coverage is near-nominal (0.96–0.98) for n ≥ 5000. **Raw evidence:** `outputs/claim5_simulation.json`. Code: `repro/src/claim5_simulation.py`. **Negative control:** 4x-too-narrow CIs (Claim 2) give coverage ~0.39. Limitations: adversarial coverage on the equilibrium *value* (the paper's Figure-9 headline quantity); the *strategy* π_R finite-diff is documented but omitted from the timed run for cpu-upgrade feasibility. HF cpu-upgrade credits were exhausted mid-campaign; the vectorized suite runs in <3.5 min single-core (confirmed locally, run c26ef5a4).
 

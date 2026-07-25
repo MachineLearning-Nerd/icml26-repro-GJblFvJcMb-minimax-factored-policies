@@ -2,7 +2,7 @@
 
 ---
 <!-- trackio-cell
-{"type":"markdown","id":"cell_180913872","created_at":"2026-07-25T19:00:00+00:00"}
+{"type":"markdown","id":"cell_8128951896","created_at":"2026-07-25T19:00:00+00:00"}
 -->
 ## Current cumulative verification (supersedes the historical toy baseline)
 

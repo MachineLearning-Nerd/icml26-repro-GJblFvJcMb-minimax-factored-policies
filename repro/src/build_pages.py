@@ -130,7 +130,7 @@ This directly answers the prior toy verdict (no model was fitted; asymptotic val
 | K | coverage sweep (n / cov) | control (narrow CIs) |
 |---|---|---|
 {c2rows}
-Code: `repro/src/claim2_delta_method.py`. Limitations: average-case (non-adversarial) π*; coverage demonstrated at K∈{{5,8}} (Claim 5 extends to 5–20)."""))
+**Raw evidence:** `outputs/claim2_delta_method.json`. Code: `repro/src/claim2_delta_method.py`. **Negative control:** 4x-too-narrow CIs -> coverage 0.39. Limitations: average-case (non-adversarial) π*; coverage demonstrated at K∈{{5,8}} (Claim 5 extends to 5–20)."""))
 
     # ---- Claim 3 ----
     g3 = "".join(
@@ -149,7 +149,7 @@ Code: `repro/src/claim2_delta_method.py`. Limitations: average-case (non-adversa
 | K | \\|T\\| | bilinear | antisymmetric | maximin | minimax | maximin=minimax | exploitability | control |
 |---|---|---|---|---|---|---|---|---|
 {g3}
-**Theorem argument:** the hypotheses (bilinear payoff, compact-convex strategy sets) are scale-independent, so existence extends to K=20 (2²⁰ profiles) even though the dense LP is not enumerated there. Code: `repro/src/claim3_minimax.py`."""))
+**Theorem argument:** the hypotheses (bilinear payoff, compact-convex strategy sets) are scale-independent, so existence extends to K=20 (2²⁰ profiles) even though the dense LP is not enumerated there. **Raw evidence:** `outputs/claim3_minimax.json`. Code: `repro/src/claim3_minimax.py`. **Negative control:** off-equilibrium (random) strategies are flagged with exploitability > 0. Limitations: corroboration over K in {5,10} (dense LP infeasible at K=20)."""))
 
     # ---- Claim 5 ----
     a5 = "".join(
@@ -175,7 +175,7 @@ RMSE decreases with n at every K; variance dominates bias at the largest n; cove
 | n | equilibrium value (true) | 95% CI coverage |
 |---|---|---|
 {adv5}
-Coverage is near-nominal (0.96–0.98) for n ≥ 5000. Code: `repro/src/claim5_simulation.py`. Limitations: adversarial coverage on the equilibrium *value* (the paper's Figure-9 headline quantity); the *strategy* π_R finite-diff is documented but omitted from the timed run for cpu-upgrade feasibility. HF cpu-upgrade credits were exhausted mid-campaign; the vectorized suite runs in <3.5 min single-core (confirmed locally, run c26ef5a4)."""))
+Coverage is near-nominal (0.96–0.98) for n ≥ 5000. **Raw evidence:** `outputs/claim5_simulation.json`. Code: `repro/src/claim5_simulation.py`. **Negative control:** 4x-too-narrow CIs (Claim 2) give coverage ~0.39. Limitations: adversarial coverage on the equilibrium *value* (the paper's Figure-9 headline quantity); the *strategy* π_R finite-diff is documented but omitted from the timed run for cpu-upgrade feasibility. HF cpu-upgrade credits were exhausted mid-campaign; the vectorized suite runs in <3.5 min single-core (confirmed locally, run c26ef5a4)."""))
 
     # ---- Claim 6 ----
     c6rows = "".join(
@@ -194,7 +194,7 @@ The paper's forced-choice linear outcome model (Eq 3, main + two-way interaction
 {c6rows}
 **Alignment:** the adversarial equilibrium value Q(π*,π*) = the base rate ≈ 0.50, matching the historical two-party vote share (1976–2016 range ≈ 0.48–0.53), whereas the average-case optimized Q(π*,uniform) is inflated to 0.60–0.97. The symmetric-minimax value = μ is confirmed analytically (antisymmetry Q(πA,πB)+Q(πB,πA)=2μ). Strategic divergence ‖π_D − π_R‖ = 1.54 (Democrat vs Republican optimal profiles diverge).
 
-Code: `repro/src/claim6_election.py`. Limitations: symmetric two-party game (value=base rate by the fairness theorem); the paper's two-stage institutional asymmetry (which lifts the value off 0.5) is not replicated. The linear-probability model can exceed [0,1] for subgroup optimizations (reported honestly)."""))
+**Raw evidence:** `outputs/claim6_election.json`. Code: `repro/src/claim6_election.py`. **Negative control:** average-case Q_avg (0.60-0.97) is shown inflated alongside Q_adv (~0.50) as the contrasting non-strategic baseline. Limitations: symmetric two-party game (value=base rate by the fairness theorem); the paper's two-stage institutional asymmetry (which lifts the value off 0.5) is not replicated. The linear-probability model can exceed [0,1] for subgroup optimizations (reported honestly)."""))
 
     # ---- update claims list ----
     claims = cell("""## Claims — current verdicts (revision supersedes the 7/12 toy baseline)

@@ -22,7 +22,10 @@
 
 ## Cleanup record
 
-The historical names remain in this mapping for provenance only. After the
-GitHub migration, the final remote will be checked for exactly six branches,
-default main, no master or orx/* refs, and MachineLearning-Nerd as the only
-reachable author/committer identity.
+The historical names remain in this mapping for provenance only. The GitHub
+migration is complete: the remote has exactly six branches, default `main`,
+no `master` or `orx/*` refs, and MachineLearning-Nerd is the only reachable
+author/committer identity.
+
+Verified on 2026-08-14 with `git ls-remote`, the GitHub repository API, local
+identity scans, and a clean worktree.

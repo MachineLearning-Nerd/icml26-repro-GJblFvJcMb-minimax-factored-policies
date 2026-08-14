@@ -12,7 +12,7 @@ PAGES = ROOT / "pages"
 AR5IV = "https://ar5iv.labs.arxiv.org/html/2504.19043"
 SHA = "8e4c28d5531b01ed34861a140646cfaae8216a87c87b5e972f561d026f615fde"
 RUN_CMD = "bash repro/src/run.sh"
-BRANCH = "orx/claim-6-2016-election-application-real-ono-burde"
+BRANCH = "release/full-scale-election"
 COMMIT = "0d2e2cf"
 RUN_ID = "c26ef5a4 (local, exit 0, all_pass=True, 42.7s)"
 SEED = "20260725 (+ deterministic per-case seeds; claim4 exact-rational)"
@@ -46,7 +46,9 @@ def build():
         for cid, r in v["claims"].items())
     vr = cell(f"""## Current cumulative verification (supersedes the historical toy baseline)
 
-**Verdict: {len(v['full_credit_claims'])}/6 claims full-credit, all_pass={v['all_pass']}.**
+**Local evidence result:** all six declared contracts pass (`all_pass={v['all_pass']}`).
+The collection status is **VERIFIED_SCOPED**; the strict paper-level gate is
+**NOT_READY** because Claims 5 and 6 have the documented scope limits below.
 
 This is the canonical verifier the evaluator should read. It is **not** the
 3-attribute toy script from the previous revision (that is preserved verbatim at
@@ -99,7 +101,7 @@ data). Do not score this page.
         f"{c['fidelity']} | {c['generality']} | {c['nondegenerate']} | {c['stochastic_better']} |\n"
         for c in c1["cases"])
     write_page("claim-1-formulation", "Claim 1 — stochastic-policy formulation",
-        cell(f"""## Result: VERIFIED (2/2)
+        cell(f"""## Result: VERIFIED_SCOPED
 **Exact claim (Section 2.2, Eq 1):** optimal treatment selection is formulated as finding a *stochastic policy* over combinatorial profiles that maximizes Q(π) = Σ_t E[Y(t)|T=t]·Pr_π(T=t), rather than a single best profile.
 
 **Contract & evidence (K ∈ {{5,10,20}}):**
@@ -118,7 +120,7 @@ data). Do not score this page.
         f"| {r['K']} | " + " · ".join(f"n={s['n']} cov={s['mean_coverage']:.3f}" for s in r['sweep']) +
         f" | {r['control_coverage_narrow']:.3f} |\n" for r in c2["coverage_rows"])
     write_page("claim-2-delta-method", "Claim 2 — Delta method",
-        cell(f"""## Result: VERIFIED (2/2)
+        cell(f"""## Result: VERIFIED_SCOPED
 **Exact claim (Section 2.2):** the Delta method propagates uncertainty from the *fitted* outcome model into asymptotically valid Var-Cov for the optimal policy and its value: Var(Q̂, π̂*) = J Σ J′.
 
 This directly answers the prior toy verdict (no model was fitted; asymptotic validity never assessed).
@@ -138,7 +140,7 @@ This directly answers the prior toy verdict (no model was fitted; asymptotic val
         f"{g['maximin_value']:.6f} | {g['minimax_value']:.6f} | {g['von_neumann_equality']} | {g['exploitability_at_eq']:.1e} | {g['control_discriminating']} |\n"
         for g in c3["games"][::3])
     write_page("claim-3-minimax", "Claim 3 — minimax / von Neumann",
-        cell(f"""## Result: VERIFIED (2/2)
+        cell(f"""## Result: VERIFIED_SCOPED
 **Exact claim (Section 2.3, Eq 3–4):** strategic settings are a zero-sum minimax game max_{{πA}} min_{{πB}} Q(πA,πB); von Neumann's minimax theorem guarantees equilibrium existence.
 
 - **C3a Theorem hypotheses — bilinear:** Q(πA,πB) = Σ_{{ta,tb}} πA(ta)πB(tb)·W[ta,tb] is bilinear in the profile distributions; the profile simplex is compact convex → von Neumann applies. Verified: closed-form Q equals πAᵀ W πB to machine precision.
@@ -158,7 +160,7 @@ This directly answers the prior toy verdict (no model was fitted; asymptotic val
         for a in c5["average_case"])
     adv5 = "".join(f"| {s['n']} | {s['value_true']:.3f} | {s['coverage_value']:.3f} |\n" for s in c5["adversarial"]["sweep"])
     write_page("claim-5-simulation", "Claim 5 — simulation (RMSE + coverage)",
-        cell(f"""## Result: VERIFIED (2/2)
+        cell(f"""## Result: VERIFIED_SCOPED_VALUE_ONLY
 **Exact claim (Section 3.2, 3.4):** simulation shows RMSE convergence with sample size across 5–20 factors (variance dominating bias) and CI coverage approaching nominal 95% for n ≥ 5000 in the adversarial setting.
 
 This replaces the toy verdict (3 attributes, n=[20,80,320], no coverage). Design follows Sec 3.1: binary factors, β~N(0,1), interactions scaled to main-effects R²≈0.70, noise N(0,0.1), true π* from Prop 1.
@@ -182,7 +184,7 @@ Coverage is near-nominal (0.96–0.98) for n ≥ 5000. **Raw evidence:** `output
         f"| {s['subgroup']} | {s['n_pairs']} | {s['Q_avg']:.3f} | {s['Q_adv']:.3f} | {s['adversarial_closer']} |\n"
         for s in c6["subgroups"])
     write_page("claim-6-election", "Claim 6 — 2016 election application",
-        cell(f"""## Result: VERIFIED (2/2)
+        cell(f"""## Result: VERIFIED_SCOPED_SYMMETRIC_GAME
 **Exact claim (Section 4):** applied to 2016 U.S. presidential election conjoint data, adversarial equilibrium predictions align more closely with actual electoral outcomes than non-strategic (single-optimizer) predictions.
 
 **Real data:** Ono & Burden (2019), *Political Behavior* 41:583–607 — Harvard Dataverse `doi:10.7910/DVN/IZKZET` (CC0 1.0, public domain), file `POBE_R_data.tab` (15,830 forced-choice tasks, 1,583 respondents, fielded March 2016). Bundled at `data/POBE_R_data.tab`.
@@ -197,18 +199,22 @@ The paper's forced-choice linear outcome model (Eq 3, main + two-way interaction
 **Raw evidence:** `outputs/claim6_election.json`. Code: `repro/src/claim6_election.py`. **Negative control:** average-case Q_avg (0.60-0.97) is shown inflated alongside Q_adv (~0.50) as the contrasting non-strategic baseline. Limitations: symmetric two-party game (value=base rate by the fairness theorem); the paper's two-stage institutional asymmetry (which lifts the value off 0.5) is not replicated. The linear-probability model can exceed [0,1] for subgroup optimizations (reported honestly)."""))
 
     # ---- update claims list ----
-    claims = cell("""## Claims — current verdicts (revision supersedes the 7/12 toy baseline)
+    claims = cell("""## Claims — current scoped verdicts (revision supersedes the 7/12 toy baseline)
 
 | # | Claim | Section | Verdict | Credit |
 |---|---|---|---|---|
-| 1 | Stochastic-policy formulation Q(π) (Eq 1–2) | 2.2 | [VERIFIED](#/claim-1-formulation) | 2/2 |
-| 2 | Delta method Var(J Σ J′), asymptotically valid | 2.2 | [VERIFIED](#/claim-2-delta-method) | 2/2 |
-| 3 | Zero-sum minimax equilibrium (von Neumann) | 2.3 | [VERIFIED](#/claim-3-minimax) | 2/2 |
-| 4 | Closed-form π*=C⁻¹B (Proposition 1) | 2.2 | [VERIFIED](#/claim-4-proposition-1-exact) | 2/2 |
-| 5 | Simulation: RMSE convergence + coverage | 3.2, 3.4 | [VERIFIED](#/claim-5-simulation) | 2/2 |
-| 6 | 2016 election: adversarial aligns w/ outcomes | 4 | [VERIFIED](#/claim-6-election) | 2/2 |
+| 1 | Stochastic-policy formulation Q(π) (Eq 1–2) | 2.2 | [VERIFIED_SCOPED](#/claim-1-formulation) | local contract |
+| 2 | Delta method Var(J Σ J′), asymptotically valid | 2.2 | [VERIFIED_SCOPED](#/claim-2-delta-method) | local contract |
+| 3 | Zero-sum minimax equilibrium (von Neumann) | 2.3 | [VERIFIED_SCOPED](#/claim-3-minimax) | local contract |
+| 4 | Closed-form π*=C⁻¹B (Proposition 1) | 2.2 | [VERIFIED_SCOPED](#/claim-4-proposition-1-exact) | local contract |
+| 5 | Simulation: RMSE convergence + coverage | 3.2, 3.4 | [VERIFIED_SCOPED_VALUE_ONLY](#/claim-5-simulation) | value coverage |
+| 6 | 2016 election: adversarial aligns w/ outcomes | 4 | [VERIFIED_SCOPED_SYMMETRIC_GAME](#/claim-6-election) | symmetric game |
 
-**Cumulative: 6/6 full credit (forecast 12/12, pending live judge).** Each row links to a page with the exact contract, code, raw inline numbers, raw-JSON link, command, SHA, seeds, limitations. The [Verification run](#/verification-run) page is the canonical entrypoint.""")
+All six local contracts pass. Claims 5 and 6 retain their scope-qualified
+labels, and the external judge score remains historical rather than updated.
+Each row links to a page with the exact contract, code, raw inline numbers,
+raw-JSON link, command, SHA, seeds, and limitations. The [Verification
+run](#/verification-run) page is the canonical entrypoint.""")
     write_page("claims", "Claims", claims)
 
     # ---- evidence ----
@@ -230,15 +236,16 @@ cpu-upgrade used for Claims 2 and 5 development runs (credits exhausted before f
     # ---- conclusion ----
     concl = cell("""## Conclusion
 
-All six claims of Jerzak, Chandra & Hazra (ICML 2026, arXiv 2504.19043) are
-reproduced with faithful, full-scale evidence:
+All six declared local contracts for Jerzak, Chandra & Hazra (ICML 2026, arXiv
+2504.19043) pass in the recorded evidence release:
 
 - **Claim 4** retains its exact-rational Proposition-1 certificate (12 systems, 5–20 factors).
 - **Claims 1, 2, 3, 5, 6** are upgraded from the prior 3-attribute toy baseline to the paper's actual scale: 5–20 factors, sample sizes up to n=10,000, real 2016 election conjoint data (Ono & Burden 2019), with CI coverage assessed and negative controls included.
 
-Honest limitations are recorded on each claim page (symmetric-game value=base rate
-for Claim 6; adversarial value-coverage for Claim 5; linear-probability model
-bounds for Claim 6 subgroups). Forecast: 12/12 pending the live judge.
+Honest limitations are recorded on each claim page (symmetric-game value=base
+rate for Claim 6; adversarial value-coverage for Claim 5; linear-probability
+model bounds for Claim 6 subgroups). The strict paper-level gate remains
+NOT_READY, and no new judge score is claimed.
 
 **Previous judged score: 7/12.** This revision preserves every prior page
 ([Historical rejected baseline](#/historical-toy-baseline) keeps the old toy
@@ -258,7 +265,7 @@ from Conjoint Data, with Uncertainty Quantification* (arXiv 2504.19043).
 - **Environment:** uv, `pyproject.toml` + `uv.lock` (numpy, scipy, pandas), one repo-level `.venv`.
 - **Fixed run command:** `{RUN_CMD}`
 - **Verifiers:** `repro/src/verify_all.py` orchestrates `claim{1,2,3,5,6}_*.py` and `verify_claim4_closed_form.py`; exits nonzero on any failure.
-- **Result:** 6/6 claims VERIFIED (forecast 12/12). See [Verification run](#/verification-run).""")
+- **Result:** VERIFIED_SCOPED; all six local contracts pass. See [Verification run](#/verification-run).""")
     write_page("overview", "Overview", overview)
 
     # ---- index ----

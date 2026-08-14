@@ -1,5 +1,9 @@
 # Verification run
 
+This embedded command is the historical toy verifier and is retained only for
+provenance. The current fixed run is `bash repro/src/run.sh`; its scoped
+results are documented in the repository root pages.
+
 
 ---
 <!-- trackio-cell
@@ -212,7 +216,7 @@ VERDICT SUMMARY
   [PASS] c5_simulation
   [PASS] c6_strategic_divergence
 
-  6/6 claims verified.
+  Historical toy checks: 6/6 passed (not a paper-level score).
   wrote outputs/verdict.json
 
 ````

@@ -4,7 +4,7 @@
 <!-- trackio-cell
 {"type":"markdown","id":"cell_2996444040","created_at":"2026-07-25T19:00:00+00:00"}
 -->
-## Result: VERIFIED (2/2)
+## Result: VERIFIED_SCOPED
 **Exact claim (Section 2.2, Eq 1):** optimal treatment selection is formulated as finding a *stochastic policy* over combinatorial profiles that maximizes Q(π) = Σ_t E[Y(t)|T=t]·Pr_π(T=t), rather than a single best profile.
 
 **Contract & evidence (K ∈ {5,10,20}):**
@@ -23,4 +23,3 @@
 | 20 | seed 2 | 1,048,576 | -1.5016 | -1.4999 | True | True | True | True |
 
 **Negative control:** a degenerate (point-mass) policy collapses to the single-profile value — confirming the formulation strictly generalizes it. Code: `repro/src/claim1_formulation.py`. Limitations: synthetic coefficients (paper provides no canonical Q ground-truth beyond the model itself).
-

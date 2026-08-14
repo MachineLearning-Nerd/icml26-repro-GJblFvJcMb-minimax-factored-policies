@@ -5,7 +5,11 @@
 <!-- trackio-cell
 {"type": "markdown", "id": "cell_01e208f8d3f3", "created_at": "2026-07-21T12:09:24+00:00", "title": "Verification output (last 40 lines)"}
 -->
-## Verification output (last 40 lines)
+## Historical toy verification output (superseded)
+
+This embedded output is retained for provenance only. It is not the current
+evidence gate; see the repository's `outputs/verdict_all.json`,
+`GATE_READY.md`, and `AUDIT_REPORT.md` for the scoped evidence release.
 
 ```
   closed-form obj=1.1522, numerical-best obj=1.0530, Hessian PD=True -> PASS
@@ -46,6 +50,6 @@ VERDICT SUMMARY
   [PASS] c5_simulation
   [PASS] c6_strategic_divergence
 
-  6/6 claims verified.
+  Historical toy checks: 6/6 passed (not a paper-level score).
   wrote outputs/verdict.json
 ```

@@ -19,7 +19,8 @@ def _():
         "# MiniMax Factored Stochastic Policies — reproduction\n"
         "Jerzak, Chandra, Hazra (ICML 2026, arXiv:2504.19043). "
         "This notebook explains the central claim and opens with the **already-produced** "
-        "evidence (no expensive rerun needed). 6/6 claims verified (forecast 12/12)."
+        "evidence (no expensive rerun needed). All six local claim contracts pass; "
+        "the collection status is VERIFIED_SCOPED and the strict paper-level gate is NOT_READY."
     )
     return mo, json, pathlib
 
@@ -32,7 +33,8 @@ def _(mo):
         "features maximizes expected vote share — for one party optimizing against a static "
         "opponent (**average case**), and for two parties optimizing against each other "
         "(**adversarial / minimax**)? The paper's claim: the adversarial equilibrium matches "
-        "real 2016 election outcomes; the average-case does not."
+        "the symmetric two-party reduction matches the historical center; the average-case "
+        "does not. The full institutional-asymmetry application is not replicated here."
     )
     return
 

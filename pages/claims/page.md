@@ -1,19 +1,15 @@
-# Claims
+# Claims — current scoped verdicts
 
----
-<!-- trackio-cell
-{"type":"markdown","id":"cell_9187369270","created_at":"2026-07-25T19:00:00+00:00"}
--->
-## Claims — current verdicts (revision supersedes the 7/12 toy baseline)
+| # | Claim | Producer | Verdict |
+| --- | --- | --- | --- |
+| 1 | Stochastic-policy formulation Q | repro/src/claim1_formulation.py | VERIFIED_SCOPED |
+| 2 | Fitted-model Delta method and coverage | repro/src/claim2_delta_method.py | VERIFIED_SCOPED |
+| 3 | Zero-sum minimax equilibrium | repro/src/claim3_minimax.py | VERIFIED_SCOPED |
+| 4 | Proposition 1 closed form | repro/src/verify_claim4_closed_form.py plus independent checker | VERIFIED_SCOPED |
+| 5 | RMSE and adversarial uncertainty | repro/src/claim5_simulation.py | VERIFIED_SCOPED_VALUE_ONLY |
+| 6 | 2016 election alignment | repro/src/claim6_election.py | VERIFIED_SCOPED_SYMMETRIC_GAME |
 
-| # | Claim | Section | Verdict | Credit |
-|---|---|---|---|---|
-| 1 | Stochastic-policy formulation Q(π) (Eq 1–2) | 2.2 | [VERIFIED](#/claim-1-formulation) | 2/2 |
-| 2 | Delta method Var(J Σ J′), asymptotically valid | 2.2 | [VERIFIED](#/claim-2-delta-method) | 2/2 |
-| 3 | Zero-sum minimax equilibrium (von Neumann) | 2.3 | [VERIFIED](#/claim-3-minimax) | 2/2 |
-| 4 | Closed-form π*=C⁻¹B (Proposition 1) | 2.2 | [VERIFIED](#/claim-4-proposition-1-exact) | 2/2 |
-| 5 | Simulation: RMSE convergence + coverage | 3.2, 3.4 | [VERIFIED](#/claim-5-simulation) | 2/2 |
-| 6 | 2016 election: adversarial aligns w/ outcomes | 4 | [VERIFIED](#/claim-6-election) | 2/2 |
-
-**Cumulative: 6/6 full credit (forecast 12/12, pending live judge).** Each row links to a page with the exact contract, code, raw inline numbers, raw-JSON link, command, SHA, seeds, limitations. The [Verification run](#/verification-run) page is the canonical entrypoint.
-
+The cumulative result is six passing local contracts, not a competition score.
+Claim 5’s adversarial coverage is for equilibrium value, and Claim 6 uses a
+symmetric two-party reduction. See the individual pages for exact values,
+controls, and limitations.

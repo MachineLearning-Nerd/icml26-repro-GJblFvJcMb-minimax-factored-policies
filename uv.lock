@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "icml26-repro-gjblfvjcmb"
+name = "icml26-minimax-factored-policies"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

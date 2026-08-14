@@ -6,7 +6,7 @@
 -->
 ## Result
 
-**VERIFIED with exact arithmetic and a global optimum certificate.** For the
+**VERIFIED_SCOPED with exact arithmetic and a global optimum certificate.** For the
 paper's two-way interaction objective with L2 shrinkage, the displayed source
 system `C pi* = B` is exactly the first-order condition obtained by an
 independent differentiation of `Q(pi) - lambda ||pi-p||^2`. Solving it gives
@@ -85,8 +85,10 @@ claim4_verified=True
 RESULTS_SHA256=f68ff79ccf56e0960d8e9f74731bbb8129ef8045ef6559f49ef79cdd75f3e736
 ````
 
-The judged score remains 6/12 until this revision is evaluated. No other claim
-or prior evidence is weakened by this additive page.
+The preserved publication pages disagree on the historical score (6/12 on
+this page versus 7/12 in the root report). No new score is claimed until a
+fresh revision is externally evaluated. No other claim or prior evidence is
+weakened by this additive page.
 
 **Raw evidence:** `outputs/claim4_closed_form_summary.json` (RESULTS_SHA256
 `f68ff79c…`, unchanged across every cumulative run — regression-preserved).

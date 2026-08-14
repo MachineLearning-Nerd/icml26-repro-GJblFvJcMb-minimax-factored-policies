@@ -1,22 +1,21 @@
 # Conclusion
 
----
-<!-- trackio-cell
-{"type":"markdown","id":"cell_8067891455","created_at":"2026-07-25T19:00:00+00:00"}
--->
-## Conclusion
+The repository provides six passing local claim contracts with raw outputs,
+an independent exact-rational audit, negative controls, a full report, and
+the real public Ono–Burden data used for Claim 6.
 
-All six claims of Jerzak, Chandra & Hazra (ICML 2026, arXiv 2504.19043) are
-reproduced with faithful, full-scale evidence:
+The defensible collection status is **VERIFIED_SCOPED**:
 
-- **Claim 4** retains its exact-rational Proposition-1 certificate (12 systems, 5–20 factors).
-- **Claims 1, 2, 3, 5, 6** are upgraded from the prior 3-attribute toy baseline to the paper's actual scale: 5–20 factors, sample sizes up to n=10,000, real 2016 election conjoint data (Ono & Burden 2019), with CI coverage assessed and negative controls included.
+- C1–C4 pass their declared formulation, Delta, minimax, and exact-algebra
+  contracts.
+- C5 supports RMSE convergence and equilibrium-value coverage, not the full
+  adversarial strategy uncertainty route.
+- C6 reproduces the direction of the election alignment result under the
+  symmetric two-party game, not the paper’s full institutional asymmetry.
 
-Honest limitations are recorded on each claim page (symmetric-game value=base rate
-for Claim 6; adversarial value-coverage for Claim 5; linear-probability model
-bounds for Claim 6 subgroups). Forecast: 12/12 pending the live judge.
+The strict paper-level gate remains **NOT_READY**. Historical publication pages
+record different scores (7/12 and 6/12), so no score increase is claimed.
 
-**Previous judged score: 7/12.** This revision preserves every prior page
-([Historical rejected baseline](#/historical-toy-baseline) keeps the old toy
-verifier verbatim) and adds the full-scale evidence additively.
-
+See the [public repository](https://github.com/MachineLearning-Nerd/icml26-minimax-factored-policies),
+[audit report](https://github.com/MachineLearning-Nerd/icml26-minimax-factored-policies/blob/main/AUDIT_REPORT.md),
+and [paper citation](https://arxiv.org/abs/2504.19043).

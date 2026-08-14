@@ -7,6 +7,10 @@
 -->
 ## Claims to reproduce
 
+Current scoped status: C1–C4 VERIFIED_SCOPED, C5
+VERIFIED_SCOPED_VALUE_ONLY, and C6 VERIFIED_SCOPED_SYMMETRIC_GAME. The
+external judge score is historical; no new score is claimed.
+
 1. Formulates optimal treatment selection from conjoint data as finding a stochastic policy over combinatorial profiles that maximizes expected outcome Q(π), rather than a single best profile (Section 2.2, Equation 1).
 2. Uses the Delta method to propagate parameter uncertainty from the fitted outcome model into asymptotically valid variance-covariance estimates for the estimated optimal policy and its value (Section 2.2).
 3. Models strategic settings (e.g., two competing candidates) as a zero-sum minimax game max_πA min_πB Q(πA, πB), invoking von Neumann's minimax theorem to guarantee equilibrium existence (Section 2.3, Equation 3).

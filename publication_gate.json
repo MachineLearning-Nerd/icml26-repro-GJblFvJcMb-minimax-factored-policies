@@ -1,8 +1,50 @@
 {
-  "paper": "GJblFvJcMb",
+  "schema_version": 2,
+  "paper_identifier": "GJblFvJcMb",
+  "paper_title": "MiniMax Learning of Interpretable Factored Stochastic Policies from Conjoint Data, with Uncertainty Quantification",
+  "authors": [
+    "Connor T. Jerzak",
+    "Priyanshi Chandra",
+    "Rishi Hazra"
+  ],
+  "arxiv": "2504.19043v3",
+  "audited_source_sha256": "8e4c28d5531b01ed34861a140646cfaae8216a87c87b5e972f561d026f615fde",
   "tests_passed": true,
-  "publication_gate_passed": true,
-  "claims_verified": 6,
+  "evidence_release_gate": "PASSED",
+  "overall_status": "VERIFIED_SCOPED",
+  "strict_paper_claim_gate": "NOT_READY",
   "claims_total": 6,
-  "arxiv": "2504.19043"
+  "claims_verified": 6,
+  "claims_blocked": 0,
+  "claims": {
+    "C1": "VERIFIED_SCOPED",
+    "C2": "VERIFIED_SCOPED",
+    "C3": "VERIFIED_SCOPED",
+    "C4": "VERIFIED_SCOPED",
+    "C5": "VERIFIED_SCOPED_VALUE_ONLY",
+    "C6": "VERIFIED_SCOPED_SYMMETRIC_GAME"
+  },
+  "publication": {
+    "space_id": "DineshAI/GJblFvJcMb",
+    "status": "AWAITING_JUDGE",
+    "preserved_scores": [
+      "7/12 in reports/gjblfvjcmb-repro/report.md",
+      "6/12 in pages/claim-4-proposition-1-exact/page.md"
+    ],
+    "score_increase_claimed": false
+  },
+  "repository": {
+    "owner": "MachineLearning-Nerd",
+    "original_name": "icml26-repro-GJblFvJcMb-minimax-factored-policies",
+    "target_name": "icml26-minimax-factored-policies",
+    "default_branch": "main"
+  },
+  "branch_policy": {
+    "expected_public_branch_count": 6,
+    "legacy_refs_absent": [
+      "master",
+      "orx/*"
+    ],
+    "cleanup_status": "PENDING"
+  }
 }

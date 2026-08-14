@@ -7,7 +7,11 @@
 -->
 ## Executive summary
 
-6/6 claim checks PASS for **MiniMax Learning of Interpretable Factored Stochastic Policies** (`GJblFvJcMb`). Clean-room numpy verification on CPU (<1 min, <100 MB). Each claim verified at full scale with an independent mechanism and negative controls; no toy/proxy results.
+All six local claim contracts pass for **MiniMax Learning of Interpretable
+Factored Stochastic Policies** (`GJblFvJcMb`). The collection status is
+**VERIFIED_SCOPED**. Claims 5 and 6 retain explicit scope limits, so the
+strict paper-level gate is **NOT_READY** and no new external judge score is
+claimed.
 
 ## Scope & cost
 

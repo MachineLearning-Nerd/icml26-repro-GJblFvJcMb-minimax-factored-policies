@@ -4,7 +4,7 @@
 <!-- trackio-cell
 {"type":"markdown","id":"cell_2372834164","created_at":"2026-07-25T19:00:00+00:00"}
 -->
-## Result: VERIFIED (2/2)
+## Result: VERIFIED_SCOPED
 **Exact claim (Section 2.3, Eq 3–4):** strategic settings are a zero-sum minimax game max_{πA} min_{πB} Q(πA,πB); von Neumann's minimax theorem guarantees equilibrium existence.
 
 - **C3a Theorem hypotheses — bilinear:** Q(πA,πB) = Σ_{ta,tb} πA(ta)πB(tb)·W[ta,tb] is bilinear in the profile distributions; the profile simplex is compact convex → von Neumann applies. Verified: closed-form Q equals πAᵀ W πB to machine precision.
@@ -18,4 +18,3 @@
 | 10 | 1024 | True | True | 0.500000 | 0.500000 | True | -1.1e-16 | True |
 
 **Theorem argument:** the hypotheses (bilinear payoff, compact-convex strategy sets) are scale-independent, so existence extends to K=20 (2²⁰ profiles) even though the dense LP is not enumerated there. **Raw evidence:** `outputs/claim3_minimax.json`. Code: `repro/src/claim3_minimax.py`. **Negative control:** off-equilibrium (random) strategies are flagged with exploitability > 0. Limitations: corroboration over K in (5, 10) (dense LP infeasible at K=20).
-

@@ -7,7 +7,12 @@
 -->
 # MiniMax Learning of Interpretable Factored Stochastic Policies
 
-OpenReview: https://openreview.net/forum?id=GJblFvJcMb
 arXiv: https://arxiv.org/abs/2504.19043
 
-Clean-room CPU reproduction. 6 anchored claims (12 possible points). All claims verified at full scale.
+Authors: Connor T. Jerzak, Priyanshi Chandra, and Rishi Hazra.
+
+Clean-room CPU reproduction. All six local claim contracts pass in the
+recorded evidence release. The collection status is VERIFIED_SCOPED; the
+strict paper-level gate is NOT_READY because Claim 5 covers equilibrium-value
+uncertainty and Claim 6 covers the symmetric two-party reduction, not the full
+institutional-asymmetry application.

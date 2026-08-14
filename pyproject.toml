@@ -1,7 +1,7 @@
 [project]
-name = "icml26-repro-gjblfvjcmb"
+name = "icml26-minimax-factored-policies"
 version = "0.1.0"
-description = "Reproduction of Jerzak, Chandra, Hazra (ICML 2026), MiniMax Factored Stochastic Policies (arXiv:2504.19043)."
+description = "ICML 2026 reproduction audit: MiniMax Learning of Interpretable Factored Stochastic Policies (arXiv:2504.19043)."
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "numpy>=2.0,<3.0",

@@ -1,6 +1,11 @@
-# Repro — MiniMax Learning of Interpretable Factored Stochastic Policies
+# ICML 2026 reproduction — MiniMax factored stochastic policies
 
-Reproduction of arXiv 2504.19043 (Jerzak, Chandra, Hazra, ICML 2026).
+**Assessment:** VERIFIED_SCOPED · evidence gate PASSED · strict paper-level
+gate NOT_READY · external judge AWAITING_JUDGE
+
+Paper: [arXiv 2504.19043v3](https://arxiv.org/abs/2504.19043)
+Authors: Connor T. Jerzak, Priyanshi Chandra, and Rishi Hazra
+Repository: [MachineLearning-Nerd/icml26-minimax-factored-policies](https://github.com/MachineLearning-Nerd/icml26-minimax-factored-policies)
 
 ## Pages
 
@@ -8,7 +13,7 @@ Reproduction of arXiv 2504.19043 (Jerzak, Chandra, Hazra, ICML 2026).
 | --- |
 | [Overview](#/overview) |
 | [Claims](#/claims) |
-| [Verification run](#/verification-run) (canonical current verifier) |
+| [Verification run](#/verification-run) |
 | [Evidence](#/evidence) |
 | [Conclusion](#/conclusion) |
 | [Claim 1 — formulation](#/claim-1-formulation) |
@@ -17,4 +22,4 @@ Reproduction of arXiv 2504.19043 (Jerzak, Chandra, Hazra, ICML 2026).
 | [Claim 4 — Proposition 1 exact](#/claim-4-proposition-1-exact) |
 | [Claim 5 — simulation](#/claim-5-simulation) |
 | [Claim 6 — 2016 election](#/claim-6-election) |
-| [Historical rejected baseline](#/historical-toy-baseline) (DO NOT score) |
+| [Historical rejected baseline](#/historical-toy-baseline) |

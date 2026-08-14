@@ -1,17 +1,19 @@
 {
   "schema_version": 1,
-  "title": "Repro - MiniMax Learning of Interpretable Factored Stochastic Policies",
+  "title": "ICML 2026 Reproduction - MiniMax Factored Stochastic Policies",
   "emoji": "\ud83c\udfaf",
   "space_id": "DineshAI/GJblFvJcMb",
   "paper": {
     "arxiv": "2504.19043",
-    "url": "https://ar5iv.labs.arxiv.org/html/2504.19043"
+    "url": "https://arxiv.org/abs/2504.19043",
+    "version": "v3",
+    "identifier": "GJblFvJcMb"
   },
   "tags": [
     "icml2026-repro",
     "paper-GJblFvJcMb"
   ],
-  "updated_at": "2026-07-25T19:00:00+00:00",
+  "updated_at": "2026-08-14T00:00:00+00:00",
   "root": {
     "slug": "index",
     "title": "Repro - MiniMax Factored Policies",

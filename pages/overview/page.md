@@ -1,20 +1,20 @@
 # Overview
 
----
-<!-- trackio-cell
-{"type":"markdown","id":"cell_7522509476","created_at":"2026-07-25T19:00:00+00:00"}
--->
-## Overview
+This repository audits *MiniMax Learning of Interpretable Factored Stochastic
+Policies from Conjoint Data, with Uncertainty Quantification* by Connor T.
+Jerzak, Priyanshi Chandra, and Rishi Hazra.
 
-Reproduction of *MiniMax Learning of Interpretable Factored Stochastic Policies
-from Conjoint Data, with Uncertainty Quantification* (arXiv 2504.19043).
+| Item | Value |
+| --- | --- |
+| Current paper | [arXiv 2504.19043v3](https://arxiv.org/abs/2504.19043) |
+| Competition identifier | GJblFvJcMb |
+| Fixed command | bash repro/src/run.sh |
+| Cumulative output | outputs/verdict_all.json |
+| Local result | Six declared contracts pass |
+| Collection status | VERIFIED_SCOPED |
+| Strict paper-level gate | NOT_READY |
 
-- **Paper source:** `https://ar5iv.labs.arxiv.org/html/2504.19043` (SHA-256 `8e4c28d5531b01ed34861a140646cfaae8216a87c87b5e972f561d026f615fde`)
-- **Method:** clean-room Python/numpy+scipy implementation of the forced-choice
-  factored-policy model, Proposition 1 closed form, the Delta method, the von
-  Neumann minimax LP, Monte-Carlo simulations, and the 2016 election application.
-- **Environment:** uv, `pyproject.toml` + `uv.lock` (numpy, scipy, pandas), one repo-level `.venv`.
-- **Fixed run command:** `bash repro/src/run.sh`
-- **Verifiers:** `repro/src/verify_all.py` orchestrates `claim(1, 2, 3, 5, 6)_*.py` and `verify_claim4_closed_form.py`; exits nonzero on any failure.
-- **Result:** 6/6 claims VERIFIED (forecast 12/12). See [Verification run](#/verification-run).
-
+The implementation covers factored Q evaluation, the Delta method, minimax LP
+equilibrium, the exact Proposition 1 certificate, finite-sample simulation,
+and the Ono–Burden 2016 election application. Scope qualifications are
+recorded on the claim pages and in AUDIT_REPORT.md.

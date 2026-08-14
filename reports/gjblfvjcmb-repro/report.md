@@ -4,8 +4,14 @@
 Stochastic Policies from Conjoint Data, with Uncertainty Quantification*
 (ICML 2026; arXiv:2504.19043).
 
-**Reproduction verdict:** 6/6 claims VERIFIED at the paper's full scale
-(forecast **12/12**, pending the live judge). Previous judged score: 7/12.
+**Reproduction status:** all six local claim contracts pass in the recorded
+evidence release. The defensible collection label is **VERIFIED_SCOPED**:
+C1–C4 are scoped verifications, C5 verifies the equilibrium value rather than
+the full adversarial strategy, and C6 verifies the symmetric two-party
+reduction rather than the paper's full institutional asymmetry. The strict
+paper-level gate is **NOT_READY**. Historical publication records preserve
+different scores (7/12 in the root report and 6/12 on the Claim 4 page); this
+report does not claim a new judge score.
 
 ## Central question
 
@@ -40,8 +46,9 @@ historical two-party range (0.60 for all voters, 0.88/0.97 for Democrat/Republic
 subgroups), because it optimizes against a *static* uniform opponent. The
 **adversarial (minimax) equilibrium** value collapses to the base rate ≈ 0.50 —
 matching the 1976–2016 two-party vote-share range (≈0.48–0.53). This reproduces
-the paper's central empirical finding (its Figure 9): adversarial predictions
-align with real elections; non-strategic ones do not.
+the paper's symmetric two-party alignment pattern: adversarial predictions
+align with the historical center while non-strategic ones do not. It does not
+claim replication of the paper's full institutional-asymmetry application.
 
 ## Honest limitations
 
@@ -69,8 +76,8 @@ claim failure. See the [experiment log in the README](../../README.md) and the
 
 ## Experiment branches
 
-- `orx/baseline-uv-env-claim-4-exact` — env + Claim 4 exact (baseline)
-- `orx/claims-1-3-faithful-q-pi-formulation-minimax-von` — Claims 1 + 3
-- `orx/claim-2-delta-method-fitted-model-asymptotic-val` — Claim 2
-- `orx/claim-5-simulation-sweep-rmse-adversarial-covera` — Claim 5
-- `orx/claim-6-2016-election-application-real-ono-burde` — Claim 6 (final winner, all 6)
+- `baseline/claim4-exact` (historical `orx/baseline-uv-env-claim-4-exact`) — env + Claim 4 exact (baseline)
+- `research/formulation-minimax` (historical `orx/claims-1-3-faithful-q-pi-formulation-minimax-von`) — Claims 1 + 3
+- `research/delta-method` (historical `orx/claim-2-delta-method-fitted-model-asymptotic-val`) — Claim 2
+- `research/simulation-coverage` (historical `orx/claim-5-simulation-sweep-rmse-adversarial-covera`) — Claim 5
+- `release/full-scale-election` (historical `orx/claim-6-2016-election-application-real-ono-burde`) — Claim 6 and the cumulative verifier
